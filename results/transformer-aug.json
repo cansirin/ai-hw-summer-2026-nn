@@ -1,0 +1,23 @@
+{
+  "model": "transformer",
+  "augment": true,
+  "parameters": 205066,
+  "epochs": 20,
+  "train_seconds": 798.0,
+  "test_accuracy": 98.77,
+  "test_loss": 0.0385,
+  "test_errors": 123,
+  "test_size": 10000,
+  "per_digit_accuracy": {
+    "0": 98.98,
+    "1": 100.0,
+    "2": 98.64,
+    "3": 99.01,
+    "4": 97.76,
+    "5": 99.33,
+    "6": 99.27,
+    "7": 98.93,
+    "8": 98.36,
+    "9": 97.32
+  }
+}

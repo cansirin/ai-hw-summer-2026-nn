@@ -1,0 +1,110 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><title>MNIST: three architectures, one dataset</title><style>
+@page { size: 1280px 720px; margin: 0; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: #16181d;
+  background: #fff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+section {
+  width: 1280px; height: 720px;
+  padding: 72px 88px;
+  page-break-after: always;
+  break-after: page;
+  display: flex; flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+section:last-child { page-break-after: auto; break-after: auto; }
+section::after {
+  content: attr(data-page);
+  position: absolute; bottom: 34px; right: 88px;
+  font-size: 15px; color: #9aa1ad;
+}
+.kicker {
+  font-size: 15px; letter-spacing: .14em; text-transform: uppercase;
+  color: #6b7280; margin-bottom: 18px; font-weight: 600;
+}
+h1 { font-size: 62px; line-height: 1.08; margin: 0 0 26px; letter-spacing: -.02em; }
+h2 { font-size: 44px; line-height: 1.14; margin: 0 0 28px; letter-spacing: -.02em; }
+p { font-size: 25px; line-height: 1.5; margin: 0 0 18px; max-width: 62ch; color: #2b2f38; }
+.lead { font-size: 29px; color: #16181d; }
+.dim { color: #6b7280; }
+ul { margin: 0 0 16px; padding-left: 26px; }
+li { font-size: 25px; line-height: 1.5; margin-bottom: 12px; max-width: 60ch; color: #2b2f38; }
+.cover { justify-content: center; }
+.cover h1 { font-size: 76px; margin-bottom: 30px; }
+.meta { font-size: 23px; color: #6b7280; line-height: 1.6; }
+.spacer { flex: 1; }
+table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+th, td { padding: 14px 16px; text-align: right; font-size: 23px; border-bottom: 1px solid #e5e7eb; }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-size: 17px; text-transform: uppercase; letter-spacing: .08em; color: #6b7280; border-bottom: 2px solid #16181d; }
+tbody tr.best td { background: #eef6ff; font-weight: 600; }
+tbody tr.best td:first-child::after { content: " \2190 best"; color: #2563eb; font-weight: 600; font-size: 18px; }
+.note { font-size: 20px; color: #6b7280; margin-top: 20px; }
+.big { font-size: 96px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 8px 0 4px; }
+.statrow { display: flex; gap: 64px; margin: 26px 0 10px; }
+.stat .label { font-size: 19px; color: #6b7280; text-transform: uppercase; letter-spacing: .08em; }
+.pos { color: #15803d; }
+.neg { color: #b91c1c; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; background: #f3f4f6; padding: 2px 7px; border-radius: 4px; }
+</style></head><body><section data-page="1" class="cover">
+  <div class="kicker">MSCS2201 Advanced AI and ML &middot; Summer 2026</div>
+  <h1>MNIST: three architectures,<br>one dataset</h1>
+  <p class="lead">What each model assumes about images before it sees any data, and what that assumption is worth.</p>
+  <div class="spacer"></div>
+  <div class="meta">Can Sirin<br>github.com/cansirin/ai-hw-summer-2026-nn</div>
+</section><section data-page="2">
+  <div class="kicker">The task</div>
+  <h2>70,000 handwritten digits</h2>
+  <p>28x28 grayscale, ten classes. 60,000 images for training, 10,000 held out for testing. The split ships with the dataset and the test half stays untouched until a model is finished.</p>
+  <p>Whether a network can learn this is settled. The interesting question is what each architecture assumes about images up front, and whether that assumption pays.</p>
+</section><section data-page="3">
+  <div class="kicker">Model 1 of 3</div>
+  <h2>Shallow MLP</h2>
+  <p>Flatten the image into 784 numbers, one hidden layer, classify. 203,530 parameters.</p>
+  <p>Flattening throws the grid away. Pixel 0 and pixel 1 are neighbours in the image, pixel 0 and pixel 28 are neighbours too, and after flattening the model can tell neither. It learns every spatial relationship from scratch.</p>
+  <div class="stat"><div class="label">Test accuracy</div><div class="big">98.00%</div></div>
+  <p class="note">The baseline everything else is measured against.</p>
+</section><section data-page="4">
+  <div class="kicker">Model 2 of 3</div>
+  <h2>CNN</h2>
+  <p>Two convolution layers, max pooling, classifier. 1,625,866 parameters.</p>
+  <p>Convolution builds in two assumptions: nearby pixels are related, and a stroke is the same stroke wherever it lands in the frame. Both are true of handwritten digits, so the model spends its capacity on the actual problem instead of rediscovering them.</p>
+  <div class="stat"><div class="label">Test accuracy</div><div class="big">99.40%</div></div>
+  <p class="note">The CNN makes 140 fewer mistakes than the MLP out of 10,000 images.</p>
+</section><section data-page="5">
+  <div class="kicker">Model 3 of 3</div>
+  <h2>Transformer encoder</h2>
+  <p>The image is cut into 49 patches of 4x4, each projected to an embedding, with self-attention over the sequence and a learned class token collecting the result. 205,066 parameters.</p>
+  <p>Every patch attends to every other patch from the first layer. Maximum flexibility, no locality bias at all. Position embeddings are the only spatial hint it gets.</p>
+  <div class="stat"><div class="label">Test accuracy</div><div class="big">97.79%</div></div>
+</section><section data-page="6">
+  <div class="kicker">Results</div>
+  <h2>Same data, same training loop</h2>
+  <table><thead><tr><th>Model</th><th>Parameters</th><th>Epochs</th><th>Train time</th><th>Test accuracy</th><th>Errors</th></tr></thead><tbody><tr><td>Shallow MLP</td><td>203,530</td><td>15</td><td>36s</td><td>98.00%</td><td>200</td></tr><tr class="best"><td>CNN</td><td>1,625,866</td><td>12</td><td>140s</td><td>99.40%</td><td>60</td></tr><tr><td>Transformer encoder</td><td>205,066</td><td>20</td><td>567s</td><td>97.79%</td><td>221</td></tr></tbody></table>
+  <p class="note">Trained on the 60,000 image train split, evaluated on the 10,000 image test split. The test split was never used for training.</p>
+</section><section data-page="7">
+  <div class="kicker">The finding</div>
+  <h2>Generality costs data</h2>
+  <p>The CNN wins at 99.40%. The Transformer reaches 97.79% despite being the architecture that took over the field.</p>
+  <p>This is not a bug. Attention is strictly more general than convolution, and generality has to be paid for in examples. The CNN gets locality for free as an architectural assumption. The Transformer has to learn what "next to" means from 60,000 images, which is not enough.</p>
+  <p>Vision transformers do beat CNNs, on datasets in the hundreds of millions. At this scale the assumption is worth more than the flexibility.</p>
+</section><section data-page="8">
+  <div class="kicker">Augmentation</div>
+  <h2>Telling the model what the architecture does not know</h2>
+  <p>Random rotations up to 10 degrees, shifts up to 10 percent, scaling 0.9 to 1.1x, applied to training images only. Never flips: a mirrored 2 is not a 2, and a flipped 6 is a 9.</p>
+  <table><thead><tr><th>Model</th><th>Baseline</th><th>Augmented</th><th>Change</th><th>Errors</th></tr></thead><tbody><tr><td>Shallow MLP</td><td>98.00%</td><td>98.29%</td><td class='pos'>+0.29</td><td>200 &rarr; 171</td></tr><tr><td>CNN</td><td>99.40%</td><td>99.37%</td><td class='neg'>-0.03</td><td>60 &rarr; 63</td></tr><tr><td>Transformer encoder</td><td>97.79%</td><td>98.77%</td><td class='pos'>+0.98</td><td>221 &rarr; 123</td></tr></tbody></table>
+  <p class="note">The gains run opposite to how much each architecture already knows. The Transformer, which assumes nothing about images, gains the most. The CNN, which already assumes a shifted digit is the same digit, gains nothing: augmentation is telling it something it was built knowing.</p>
+</section><section data-page="9">
+  <div class="kicker">Takeaway</div>
+  <h2>Architecture is a claim about your data</h2>
+  <p>Convolution claims position matters locally and features repeat. That claim is true of digits, so it wins on 60,000 images.</p>
+  <p>Attention declines to claim anything and lets the data decide what relates to what. A better bet when there is enough data to pay for it. Here there is not.</p>
+  <div class="spacer"></div>
+  <p class="meta">github.com/cansirin/ai-hw-summer-2026-nn<br><span class="dim">Train code, test code, results, and <code>run_all.sh</code> reproducing every number in this deck.</span></p>
+</section></body></html>

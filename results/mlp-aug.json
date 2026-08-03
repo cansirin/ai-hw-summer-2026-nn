@@ -1,0 +1,23 @@
+{
+  "model": "mlp",
+  "augment": true,
+  "parameters": 203530,
+  "epochs": 15,
+  "train_seconds": 51.4,
+  "test_accuracy": 98.29,
+  "test_loss": 0.0536,
+  "test_errors": 171,
+  "test_size": 10000,
+  "per_digit_accuracy": {
+    "0": 98.98,
+    "1": 99.56,
+    "2": 98.35,
+    "3": 97.82,
+    "4": 97.96,
+    "5": 98.32,
+    "6": 98.64,
+    "7": 97.86,
+    "8": 97.23,
+    "9": 98.02
+  }
+}

@@ -9,9 +9,26 @@ on the 10,000 image **test** split. The test split is never seen during training
 
 ## Results
 
-Full table, including the per-digit breakdown and the effect of augmentation:
+| Model | Parameters | Test accuracy | Errors / 10,000 |
+| --- | ---: | ---: | ---: |
+| Shallow MLP | 203,530 | 98.00% | 200 |
+| CNN | 1,625,866 | **99.40%** | 60 |
+| Transformer encoder | 205,066 | 97.79% | 221 |
+
+The CNN wins. Convolution assumes nearby pixels are related and that a stroke is
+the same stroke wherever it appears, and both assumptions are true of digits. The
+Transformer assumes nothing and has to learn that from 60,000 images, which is
+not enough. Attention wins at scale, not here.
+
+Augmentation reverses the ordering of the gains, for the same reason: the
+Transformer gains +0.98 points from it, the MLP +0.29, and the CNN nothing
+(−0.03), because augmentation is telling the CNN something it was built knowing.
+
+Per-digit breakdown and the full augmentation table:
 [`results/RESULTS.md`](results/RESULTS.md). Raw numbers per run are in
 `results/*.json`.
+
+Slides summarizing all of this: [`presentation/slides.pdf`](presentation/slides.pdf).
 
 ## The three models
 

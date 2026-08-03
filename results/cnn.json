@@ -1,0 +1,23 @@
+{
+  "model": "cnn",
+  "augment": false,
+  "parameters": 1625866,
+  "epochs": 12,
+  "train_seconds": 139.9,
+  "test_accuracy": 99.4,
+  "test_loss": 0.0242,
+  "test_errors": 60,
+  "test_size": 10000,
+  "per_digit_accuracy": {
+    "0": 99.8,
+    "1": 99.91,
+    "2": 99.61,
+    "3": 99.6,
+    "4": 99.69,
+    "5": 98.77,
+    "6": 99.69,
+    "7": 99.12,
+    "8": 99.18,
+    "9": 98.51
+  }
+}
